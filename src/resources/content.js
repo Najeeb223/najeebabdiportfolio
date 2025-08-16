@@ -5,7 +5,7 @@ const person = {
   lastName: "Abdi",
   get name() {
     return `${this.firstName} ${this.lastName}`;
-  },
+  },                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
   role: "Software Engineer",
   avatar: "/images/avatar.jpg",
   email: "example@gmail.com",
