@@ -10,18 +10,7 @@ const person = {
   avatar: "/images/avatar.jpg",
   email: "example@gmail.com",
   location: "Cape Town/Western Cape", 
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-};
-
-const newsletter = {
-  display: true,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: (
-    <>
-      I occasionally write about design, technology, and share thoughts on the intersection of
-      creativity and engineering.
-    </>
-  ),
+  languages: ["English"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const social = [
@@ -63,7 +52,7 @@ const home = {
   },
   subline: (
     <>
-      I'm Selene, a design engineer at <Logo icon="/trademarks/wordmark-dark.svg" style={{ display: "inline-flex", top: "0.25em", marginLeft: "-0.25em" }}/>, where I craft intuitive
+      I'm Najeeb Abdi, a Junior Java Developer at , where I craft intuitive
       <br /> user experiences. After hours, I build my own projects.
     </>
   ),
@@ -265,4 +254,4 @@ const gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, home, about, blog, work, gallery };

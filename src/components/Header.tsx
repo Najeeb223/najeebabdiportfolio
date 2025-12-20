@@ -11,15 +11,19 @@ import styles from "./Header.module.scss";
 
 type TimeDisplayProps = {
   timeZone: string;
-  locale?: string; // Optionally allow locale, defaulting to 'en-GB'
+  locale?: string;
 };
 
-const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
+const TimeDisplay: React.FC<TimeDisplayProps> = ({
+  timeZone,
+  locale = "en-ZA",
+}) => {
   const [currentTime, setCurrentTime] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
+
       const options: Intl.DateTimeFormatOptions = {
         timeZone,
         hour: "2-digit",
@@ -27,6 +31,7 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
         second: "2-digit",
         hour12: false,
       };
+
       const timeString = new Intl.DateTimeFormat(locale, options).format(now);
       setCurrentTime(timeString);
     };
@@ -63,6 +68,7 @@ export const Header = () => {
         <Flex paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
           {display.location && <Flex hide="s">{person.location}</Flex>}
         </Flex>
+
         <Flex fillWidth horizontal="center">
           <Flex
             background="page"
@@ -78,6 +84,7 @@ export const Header = () => {
                 <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
+
               {routes["/about"] && (
                 <>
                   <ToggleButton
@@ -95,6 +102,7 @@ export const Header = () => {
                   />
                 </>
               )}
+
               {routes["/work"] && (
                 <>
                   <ToggleButton
@@ -112,6 +120,7 @@ export const Header = () => {
                   />
                 </>
               )}
+
               {routes["/blog"] && (
                 <>
                   <ToggleButton
@@ -129,6 +138,7 @@ export const Header = () => {
                   />
                 </>
               )}
+
               {routes["/gallery"] && (
                 <>
                   <ToggleButton
@@ -146,6 +156,7 @@ export const Header = () => {
                   />
                 </>
               )}
+
               {display.themeSwitcher && (
                 <>
                   <Line background="neutral-alpha-medium" vert maxHeight="24" />
@@ -155,6 +166,7 @@ export const Header = () => {
             </Flex>
           </Flex>
         </Flex>
+
         <Flex fillWidth horizontal="end" vertical="center">
           <Flex
             paddingRight="12"
@@ -163,7 +175,11 @@ export const Header = () => {
             textVariant="body-default-s"
             gap="20"
           >
-            <Flex hide="s">{display.time && <TimeDisplay timeZone={person.location} />}</Flex>
+            <Flex hide="s">
+              {display.time && (
+                <TimeDisplay timeZone="Africa/Johannesburg" />
+              )}
+            </Flex>
           </Flex>
         </Flex>
       </Flex>
