@@ -8,7 +8,7 @@ const person = {
   },                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
   role: "Software Engineer",
   avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
+  email: "najeebwarsame@gmail.com",
   location: "Cape Town/Western Cape", 
   languages: ["English"], // optional: Leave the array empty if you don't want to display languages
 };
